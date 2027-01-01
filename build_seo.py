@@ -17,6 +17,15 @@ POSTS_DATA = ROOT / "posts_data.json"
 SITE_URL = "https://moosamaalik.github.io/ai-guide-pk"
 SITE_NAME = "AI Guide PK"
 SITE_EMAIL = "editor@aiguidepk.com"
+GOOGLE_TAG_ID = "GTM-MXXFB6Z7"
+GOOGLE_TAG_SNIPPET = f"""<!-- GOOGLE_TAG_START -->
+<script async src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
+<!-- GOOGLE_TAG_END -->"""
 
 CAT_LABELS = {
     "ai-tools": ("AI Tools", "AI ٹولز"),
@@ -219,6 +228,7 @@ def generate_post_page(post: dict, idx: int, all_posts: list) -> None:
     page_html = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
+{GOOGLE_TAG_SNIPPET}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{esc(post['titleEn'])} | {SITE_NAME}</title>
@@ -370,6 +380,7 @@ def generate_policy_page(filename: str, title_en: str, title_ur: str, desc: str,
     html_text = f"""<!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
+{GOOGLE_TAG_SNIPPET}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{esc(title_en)} | {SITE_NAME}</title>
@@ -493,6 +504,11 @@ def enhance_index_html(posts: list) -> None:
     doc = idx_path.read_text(encoding="utf-8")
 
     # Skip if already enhanced cleanly
+    tag_marker = "<!-- GOOGLE_TAG_START -->"
+    if tag_marker in doc:
+        doc = re.sub(r"<!-- GOOGLE_TAG_START -->[\s\S]*?<!-- GOOGLE_TAG_END -->\n?", "", doc)
+    doc = doc.replace("<head>", "<head>\n" + GOOGLE_TAG_SNIPPET, 1)
+
     seo_marker = "<!-- SEO_META_START -->"
     if seo_marker in doc:
         doc = re.sub(r"<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->\n?", "", doc)
