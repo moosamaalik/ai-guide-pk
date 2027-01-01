@@ -26,6 +26,10 @@ GOOGLE_TAG_SNIPPET = f"""<!-- GOOGLE_TAG_START -->
   gtag('js', new Date());
 </script>
 <!-- GOOGLE_TAG_END -->"""
+GISCUS_REPO = "moosamaalik/ai-guide-pk"
+GISCUS_REPO_ID = "R_kgDOWqQOyQ"
+GISCUS_CATEGORY = "General"
+GISCUS_CATEGORY_ID = "DIC_kwDOWqQOyc4DO8Ji"
 
 CAT_LABELS = {
     "ai-tools": ("AI Tools", "AI ٹولز"),
@@ -315,6 +319,29 @@ def generate_post_page(post: dict, idx: int, all_posts: list) -> None:
 
     {nav_links}
 
+    <section id="comments" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--border)">
+      <h2 style="margin:0 0 6px;font-size:20px">Comments &amp; Reactions / قارئین کے کمنٹس</h2>
+      <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted)">Real reactions and comments powered by GitHub Discussions — visible to everyone worldwide. / حقیقی لائکس اور کمنٹس سب قارئین کو نظر آتے ہیں۔</p>
+      <div class="panel" style="padding:18px">
+        <script src="https://giscus.app/client.js"
+          data-repo="{GISCUS_REPO}"
+          data-repo-id="{GISCUS_REPO_ID}"
+          data-category="{GISCUS_CATEGORY}"
+          data-category-id="{GISCUS_CATEGORY_ID}"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="dark"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+    </section>
+
     <section style="margin-top:28px">
       <h2 style="margin:0 0 8px;font-size:20px">More Guides You May Like</h2>
       <div class="related">{rel_cards}</div>
@@ -350,6 +377,8 @@ function toggleTheme() {{
   const nxt = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', nxt);
   document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️' : '🌙';
+  const frame = document.querySelector('iframe.giscus-frame');
+  if (frame) frame.contentWindow.postMessage({{ giscus: {{ setConfig: {{ theme: nxt === 'dark' ? 'dark' : 'light' }} }} }}, 'https://giscus.app');
 }}
 function copyPrompt(btn) {{
   const txt = btn.closest('.code-block').querySelector('pre').textContent;
@@ -613,12 +642,12 @@ def main() -> None:
             "پرائیویسی پالیسی",
             f"Privacy policy for {SITE_NAME} detailing cookies, local browser storage, analytics, and advertising disclosures.",
             f"<p>Last updated: January 1, 2027.</p>"
-            f"<p>At <strong>{SITE_NAME}</strong>, we respect your privacy. Interactive preferences (theme, language, saved guides, and draft posts) are stored locally in your browser via <code>localStorage</code>.</p>"
+            f"<p>At <strong>{SITE_NAME}</strong>, we respect your privacy. Interactive preferences (theme, language, saved guides, and draft posts) are stored locally in your browser via <code>localStorage</code>. Real reader comments and reactions on article pages are powered by <strong>Giscus</strong> via GitHub Discussions.</p>"
             "<h2>Cookies &amp; Advertising</h2>"
             "<p>When third-party analytics or advertising partners (such as Google AdSense) are enabled on the live domain, they may use cookies to serve relevant content and measure performance. You can manage or disable cookies anytime in your browser settings.</p>"
             f"<h2>Contact</h2><p>Questions about privacy? Email us at <strong>{SITE_EMAIL}</strong>.</p>",
             "<p class='ur'>آخری اپ ڈیٹ: یکم جنوری 2027۔</p>"
-            f"<p class='ur'><strong>{SITE_NAME}</strong> پر آپ کی پرائیویسی کا پورا احترام کیا جاتا ہے۔ زبان، کلر تھیم اور محفوظ شدہ مضامین آپ کے اپنے براؤزر میں محفوظ رہتے ہیں۔</p>"
+            f"<p class='ur'><strong>{SITE_NAME}</strong> پر آپ کی پرائیویسی کا پورا احترام کیا جاتا ہے۔ زبان، کلر تھیم اور محفوظ شدہ مضامین آپ کے اپنے براؤزر میں محفوظ رہتے ہیں۔ مضامین پر حقیقی کمنٹس اور ری ایکشنز <strong>Giscus (GitHub Discussions)</strong> کے ذریعے چلتے ہیں۔</p>"
             "<h2 class='ur'>کوکیز اور اشتہارات</h2>"
             "<p class='ur'>لائیو ڈومین پر Google Analytics یا Google AdSense شامل ہونے کی صورت میں معیاری کوکیز استعمال ہو سکتی ہیں، جنہیں آپ اپنے براؤزر کی سیٹنگز سے کسی بھی وقت کنٹرول یا بند کر سکتے ہیں۔</p>"
             f"<h2 class='ur'>رابطہ</h2><p class='ur'>کسی بھی سوال کے لیے رابطہ کریں: <strong dir='ltr'>{SITE_EMAIL}</strong></p>",

@@ -38,6 +38,7 @@
   
   
   
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -160,17 +161,11 @@
       0% { transform: scale(0.92); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    @keyframes heartPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.42); }
-      100% { transform: scale(1); }
-    }
     @keyframes shimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-    .heart-pop { animation: heartPop 0.35s ease; }
 
     /* ================================
        PROGRESS BAR & HEADER
@@ -977,8 +972,7 @@
   <div id="toast"></div>
 
   <script>
-    const K_POSTS = 'aigpk_v7_posts', K_SAVED = 'aigpk_v2_saved', K_LIKES = 'aigpk_v2_likes',
-          K_LIKED = 'aigpk_v2_liked', K_CMT = 'aigpk_v2_cmt', K_LANG = 'aigpk_v2_lang',
+    const K_POSTS = 'aigpk_v7_posts', K_SAVED = 'aigpk_v2_saved', K_LANG = 'aigpk_v2_lang',
           K_THEME = 'aigpk_v2_theme', K_ACC = 'aigpk_v2_accent';
 
     const I18N = {
@@ -998,7 +992,7 @@
         featured: 'Featured • NEW', readBtn: 'Read Guide →', minRead: 'min read',
         quizQ1: 'What do you want to achieve today?', quizQ2: 'What is your budget?',
         cats: { all: 'All Guides', 'tech-news': 'Tech News', 'ai-tools': 'AI Tools', 'how-to': 'How-To Guides', productivity: 'Productivity', earning: 'Earning & Skills' },
-        comments: 'Reader Comments', postCmt: 'Post Comment', edit: 'Edit', del: 'Delete',
+        comments: 'Comments & Reactions', cmtDesc: 'Leave real reactions and comments powered by GitHub Discussions — visible to readers worldwide.', openComments: '💬 Join Discussion / Reactions →', edit: 'Edit', del: 'Delete',
         savedTitle: 'Saved Reading List', noSaved: 'No saved guides yet. Tap Save on any guide!',
         copied: 'Copied to clipboard!', newsOk: 'Subscribed! Welcome to AI Guide PK.'
       },
@@ -1018,7 +1012,7 @@
         featured: 'تازہ نمایاں گائیڈ', readBtn: 'مکمل پڑھیں ←', minRead: 'منٹ',
         quizQ1: 'آج آپ کیا کام کرنا چاہتے ہیں؟', quizQ2: 'آپ کا بجٹ کیا ہے؟',
         cats: { all: 'تمام مضامین', 'tech-news': 'ٹیک خبریں', 'ai-tools': 'AI ٹولز', 'how-to': 'آسان گائیڈز', productivity: 'پروڈکٹیوٹی', earning: 'کمائی اور سکلز' },
-        comments: 'قارئین کے کمنٹس', postCmt: 'کمنٹ پوسٹ کریں', edit: 'ترمیم', del: 'حذف',
+        comments: 'قارئین کے کمنٹس اور ری ایکشنز', cmtDesc: 'حقیقی لائکس اور کمنٹس GitHub Discussions کے ذریعے چلتے ہیں اور سب قارئین کو نظر آتے ہیں۔', openComments: '💬 کمنٹ یا ری ایکشن دیں ←', edit: 'ترمیم', del: 'حذف',
         savedTitle: 'محفوظ شدہ مضامین', noSaved: 'ابھی کوئی مضمون محفوظ نہیں کیا گیا۔',
         copied: 'کاپی ہو گیا!', newsOk: 'شکریہ! آپ سبسکرائب ہو گئے ہیں۔'
       }
@@ -1402,12 +1396,6 @@
     let accent = safeGet(K_ACC) || 'emerald';
     let posts = load(K_POSTS, null) || JSON.parse(JSON.stringify(DEFAULT_POSTS));
     let saved = load(K_SAVED, []);
-    let likes = load(K_LIKES, {"dec-2026-ai-models-roundup-2027": 118, "gemini-live-duplex-notebook-agents-2027": 94, "best-free-ai-video-generators-2027": 103, "fix-slow-wifi-internet-pakistan-2027": 89, "free-ai-tools-2027": 84, "how-to-start-freelancing-with-ai-2027": 112, "speed-up-android-2027": 53, "protect-accounts-cyber-security-2027": 76, "best-free-ai-resume-interview-tools-2027": 68, "ai-prompts-beginners": 71, "ai-skills-earn-online": 96, "whatsapp-backup-guide": 42, "ai-notes-productivity-2027": 38, "samsung-galaxy-s27-series-leaks-2027": 142, "upcoming-smartphones-2027-flagships": 127, "ces-2027-laptops-ai-gadgets-preview": 98, "silicon-carbon-batteries-qi2-phone-trends-2027": 91, "android-xr-smart-glasses-2027": 83});
-    let liked = load(K_LIKED, []);
-    let comments = load(K_CMT, {
-      'dec-2026-ai-models-roundup-2027': [{ name: 'Usman Tariq', text: 'Great summary of Gemini Helium vs Claude 5.6 — saved me a lot of searching!', date: '2027-01-01' }],
-      'free-ai-tools-2027': [{ name: 'Ali Raza', text: 'Super useful guide! Saved me hours on assignments.', date: '2026-12-30' }]
-    });
     let activeCat = 'all', query = '', readerId = null, readerLang = 'en', activeToolCat = 'all';
 
     // Prompt Builder state
@@ -1418,9 +1406,6 @@
     function saveState() {
       safeSet(K_POSTS, JSON.stringify(posts));
       safeSet(K_SAVED, JSON.stringify(saved));
-      safeSet(K_LIKES, JSON.stringify(likes));
-      safeSet(K_LIKED, JSON.stringify(liked));
-      safeSet(K_CMT, JSON.stringify(comments));
       safeSet(K_LANG, lang);
       safeSet(K_THEME, themeMode);
       safeSet(K_ACC, accent);
@@ -1679,7 +1664,7 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
       });
       document.getElementById('resultCount').textContent = `${list.length} ${lang==='ur'?'مضامین':'guides'}`;
       document.getElementById('articlesGrid').innerHTML = list.map(p => {
-        const isL = liked.includes(p.id), isS = saved.includes(p.id);
+        const isS = saved.includes(p.id);
         return `<article class="card">
           <div class="card-cover" onclick="openReader('${p.id}')">${coverSVG(p.theme)}</div>
           <div class="card-body">
@@ -1692,7 +1677,7 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
             <div class="card-foot">
               <a href="posts/${esc(p.id)}.html" style="color:var(--ac-1);font-weight:700" title="Open SEO Article Page">${esc(p.date)} ↗</a>
               <div style="display:flex;gap:6px">
-                <button type="button" class="action-ico ${isL?'on':''}" onclick="toggleLike('${p.id}', this)">♥ ${likes[p.id]||0}</button>
+                <a class="action-ico" href="posts/${esc(p.id)}.html#comments" title="Comments &amp; Reactions">💬</a>
                 <button type="button" class="action-ico ${isS?'on':''}" onclick="toggleSave('${p.id}')">${isS?'★':'☆'}</button>
               </div>
             </div>
@@ -1704,11 +1689,6 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
     function toggleSave(id) {
       saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id];
       saveState(); renderAll(); if (readerId === id) renderReader(id);
-    }
-    function toggleLike(id, btn) {
-      if (liked.includes(id)) { liked = liked.filter(x => x !== id); likes[id] = Math.max(0, (likes[id]||1)-1); }
-      else { liked.push(id); likes[id] = (likes[id]||0)+1; btn?.classList.add('heart-pop'); }
-      saveState(); renderArticles(); if (readerId === id) renderReader(id);
     }
 
     function formatBody(md, isUr) {
@@ -1745,7 +1725,7 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
     function setReaderLang(l) { readerLang = l; renderReader(readerId); }
     function renderReader(id) {
       const p = posts.find(x => x.id === id); if (!p) return;
-      const u = I18N[lang], cmts = comments[id] || [];
+      const u = I18N[lang];
       ['En','Ur','Both'].forEach(k => document.getElementById('rl'+k).classList.toggle('active', readerLang===k.toLowerCase()));
       const content = readerLang === 'both'
         ? `<div class="dual-col">
@@ -1766,30 +1746,15 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
         </div>
         ${content}
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;padding-top:16px;border-top:1px solid var(--border)">
-          <button type="button" class="action-ico ${liked.includes(p.id)?'on':''}" onclick="toggleLike('${p.id}', this)">♥ ${likes[p.id]||0}</button>
           <button type="button" class="action-ico ${saved.includes(p.id)?'on':''}" onclick="toggleSave('${p.id}')">${saved.includes(p.id)?'★ Saved':'☆ Save'}</button>
           <a class="action-ico" href="posts/${esc(p.id)}.html" target="_blank" rel="noopener">↗ Full Page</a>
           <button type="button" class="action-ico" onclick="copyText('${esc(p.titleEn)} — https://moosamaalik.github.io/ai-guide-pk/posts/${esc(p.id)}.html')">🔗 Copy URL</button>
         </div>
-        <div style="padding-top:16px;border-top:1px solid var(--border)">
-          <h3 style="margin:0 0 12px;font-size:16px">${u.comments} (${cmts.length})</h3>
-          <form onsubmit="addComment(event,'${p.id}')" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-            <input id="cName" required placeholder="Your name" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg)" />
-            <textarea id="cText" required rows="2" placeholder="Write a comment..." style="padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg)"></textarea>
-            <button type="submit" class="btn-primary" style="align-self:flex-start">${u.postCmt}</button>
-          </form>
-          ${cmts.map(c => `<div style="padding:11px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:8px">
-            <div style="display:flex;justify-content:space-between;font-size:12px"><strong>${esc(c.name)}</strong><span style="color:var(--muted)">${esc(c.date)}</span></div>
-            <div style="font-size:13.5px;color:var(--text-soft);margin-top:4px">${esc(c.text)}</div>
-          </div>`).join('')}
+        <div style="padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)">
+          <h3 class="${lang==='ur'?'ur':''}" style="margin:0 0 6px;font-size:16px">${u.comments}</h3>
+          <p class="${lang==='ur'?'ur':''}" style="margin:0 0 14px;font-size:13.5px;color:var(--muted)">${u.cmtDesc}</p>
+          <a class="btn-primary" href="posts/${esc(p.id)}.html#comments" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px">${u.openComments}</a>
         </div>`;
-    }
-
-    function addComment(e, id) {
-      e.preventDefault();
-      comments[id] = comments[id] || [];
-      comments[id].unshift({ name: document.getElementById('cName').value.trim(), text: document.getElementById('cText').value.trim(), date: new Date().toISOString().slice(0,10) });
-      saveState(); renderReader(id); toast('Comment added!');
     }
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
@@ -1844,7 +1809,7 @@ Avoid fluff and give practical steps a reader can apply immediately today.`;
     function openInfo(t) {
       const data = {
         about: ['About AI Guide PK', '<p>AI Guide PK is a vibrant bilingual (English & Urdu) platform sharing practical AI tools, copy-paste prompts, and easy tech troubleshooting guides for Pakistan and worldwide readers.</p>'],
-        privacy: ['Privacy Policy', '<p>In this local studio edition, your guides, bookmarks, likes, and comments are stored only in your browser localStorage.</p>'],
+        privacy: ['Privacy Policy', '<p>Your theme, language, saved bookmarks, and draft posts are stored only in your browser localStorage. Real reader comments and reactions on full article pages are powered by Giscus (GitHub Discussions).</p>'],
         contact: ['Contact AI Guide PK', '<p>For collaborations or guide requests: <strong>editor@aiguidepk.example</strong></p>']
       }[t];
       document.getElementById('infoTitle').textContent = data[0];

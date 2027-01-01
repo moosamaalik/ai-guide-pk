@@ -199,6 +199,29 @@ footer a:hover { color: var(--ac1); }
 
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:22px 0"><a class="btn" href="dec-2026-ai-models-roundup-2027.html">← New AI Models Entering 2027: Gemini He…</a><a class="btn" href="best-free-ai-video-generators-2027.html">Best Free AI Video Tools for Reels &amp; Y… →</a></div>
 
+    <section id="comments" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--border)">
+      <h2 style="margin:0 0 6px;font-size:20px">Comments &amp; Reactions / قارئین کے کمنٹس</h2>
+      <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted)">Real reactions and comments powered by GitHub Discussions — visible to everyone worldwide. / حقیقی لائکس اور کمنٹس سب قارئین کو نظر آتے ہیں۔</p>
+      <div class="panel" style="padding:18px">
+        <script src="https://giscus.app/client.js"
+          data-repo="moosamaalik/ai-guide-pk"
+          data-repo-id="R_kgDOWqQOyQ"
+          data-category="General"
+          data-category-id="DIC_kwDOWqQOyc4DO8Ji"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="dark"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+    </section>
+
     <section style="margin-top:28px">
       <h2 style="margin:0 0 8px;font-size:20px">More Guides You May Like</h2>
       <div class="related"><a class="rel-card" href="dec-2026-ai-models-roundup-2027.html"><img src="../images/ai.jpg" alt="New AI Models Entering 2027: Gemini Helium, GPT-6.3 Astra &amp; Claude 5.6" loading="lazy" /><div class="rc-body"><span class="tag" style="font-size:11px">AI Tools</span><h3>New AI Models Entering 2027: Gemini Helium, GPT-6.3 Astra &amp; Claude 5.6</h3></div></a><a class="rel-card" href="best-free-ai-video-generators-2027.html"><img src="../images/video.jpg" alt="Best Free AI Video Tools for Reels &amp; YouTube Shorts in 2027" loading="lazy" /><div class="rc-body"><span class="tag" style="font-size:11px">AI Tools</span><h3>Best Free AI Video Tools for Reels &amp; YouTube Shorts in 2027</h3></div></a><a class="rel-card" href="samsung-galaxy-s27-series-leaks-2027.html"><img src="../images/s27.jpg" alt="Samsung Galaxy S27 Series 2027: 4 Models, Launch Window &amp; Key Rumors" loading="lazy" /><div class="rc-body"><span class="tag" style="font-size:11px">tech-news</span><h3>Samsung Galaxy S27 Series 2027: 4 Models, Launch Window &amp; Key Rumors</h3></div></a></div>
@@ -234,6 +257,8 @@ function toggleTheme() {
   const nxt = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', nxt);
   document.getElementById('themeBtn').textContent = nxt === 'dark' ? '☀️' : '🌙';
+  const frame = document.querySelector('iframe.giscus-frame');
+  if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: nxt === 'dark' ? 'dark' : 'light' } } }, 'https://giscus.app');
 }
 function copyPrompt(btn) {
   const txt = btn.closest('.code-block').querySelector('pre').textContent;
