@@ -1,0 +1,12 @@
+{
+  "name": "ai-guide-pk",
+  "version": "1.0.0",
+  "description": "AI Guide PK — Bilingual (English & Urdu) Tech, AI Tools & How-To Guides blogging website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
